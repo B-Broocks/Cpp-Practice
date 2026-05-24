@@ -1,32 +1,40 @@
 #include <iostream>
 using std::cout, std::endl;
 
-class Heiltrank {
+class Healpot {
 private:
     int heal;
+    static int potCounter;
 
 public:
-    // 1. Konstruktor (Denk an die Initialisierungsliste mit dem Doppelpunkt!)
-    Heiltrank(int h) : heal(h) {}
+    Healpot(int h) : heal(h) {potCounter++;}
     
-    void zeigeHeilung() const {
-        cout << "Dieser Trank heilt um " << heal << " HP." << endl;
+    void showHealing() const {
+        cout << "This pot heals " << heal << " HP." << endl;
     }
 
-    // 2. Die friend Signatur für das Pluszeichen
-    friend Heiltrank operator+(const Heiltrank& t1, const Heiltrank& t2);
+    static void showPotNumber() {
+    cout << "Right now there exist " << potCounter << " Pots in the world." << endl;
+    }
+
+    friend Healpot operator+(const Healpot& t1, const Healpot& t2);
 };
 
-Heiltrank operator+(const Heiltrank& h1, const Heiltrank& h2){
-    Heiltrank result(h1.heal + h2.heal);
+Healpot operator+(const Healpot& h1, const Healpot& h2){
+    Healpot result(h1.heal + h2.heal);
     return result;
     
 }
 
+int Healpot::potCounter = 0;
+
 int main() {
-    Heiltrank h1(20);
-    Heiltrank h2(50);
-    Heiltrank result = h1 + h2;
-    result.zeigeHeilung();
+    Healpot::showPotNumber();
+    Healpot h1(20);
+    Healpot h2(50);
+    Healpot result = h1 + h2;
+
+    Healpot::showPotNumber();
+    result.showHealing();
     return 0;
 }
